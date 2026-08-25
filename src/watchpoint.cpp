@@ -101,6 +101,8 @@ watchpoint_t::watchpoint_t (amd_dbgapi_watchpoint_id_t watchpoint_id,
   };
 
   uint64_t first_address = requested_address;
+  if (first_address > std::numeric_limits<uint64_t>::max () - (requested_size - 1))
+    throw api_error_t (AMD_DBGAPI_STATUS_ERROR_INVALID_ARGUMENT);
   uint64_t last_address = first_address + requested_size - 1;
 
   uint64_t stable_bits = get_stable_bits (first_address, last_address);
